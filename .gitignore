@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+cpu-fixtures/
+proxy_preflight_cpu_fixtures/
+outputs/
+*.zip
+*.pt
+*.npz

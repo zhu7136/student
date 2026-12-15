@@ -1,0 +1,18 @@
+{
+  "schema": "hud04-personal-assets-code-cpu-validation-v1",
+  "cpu_tests_passed": 116,
+  "asset_unit_tests": 18,
+  "proxy_preflight_mock_tests": 14,
+  "bootstrap_tests": 11,
+  "existing_patch_worker_tests": 73,
+  "full_zip_entry_check_passed": true,
+  "full_zip_extraction_and_code_overlay_passed": true,
+  "full_directory_asset_check_passed": true,
+  "asset_file_count": 696,
+  "fixed_native_sha256": "4382f6e005af947ca60173c7e6fedf9af4d6292680736392e0f34d2ec9f45fe6",
+  "asset_archive_sha256": "b25c67b4fe38ce36a4dc5d791b35d10045abe49ebff266e0998c52e4fba348a0",
+  "simulator_started": false,
+  "gpu_tasks_started": 0,
+  "optimizer_updates": 0,
+  "native_gpu_fix_verified": false
+}

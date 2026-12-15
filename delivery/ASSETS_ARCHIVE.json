@@ -1,0 +1,10 @@
+{
+  "schema": "hud04-personal-assets-archive-v1",
+  "archive": "hud04-standing-assets-v1.zip",
+  "archive_bytes": 1345553281,
+  "archive_sha256": "b25c67b4fe38ce36a4dc5d791b35d10045abe49ebff266e0998c52e4fba348a0",
+  "manifest_sha256": "d7bb388e4c893008a33dfddd76c33a896414068d85c155ad76a5e2709149ef2d",
+  "archive_prefix": "hud04-standing-assets-v1/",
+  "member_count": 697,
+  "uncompressed_bytes": 1614011607
+}
