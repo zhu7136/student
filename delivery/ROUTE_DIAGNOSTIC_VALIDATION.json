@@ -1,0 +1,27 @@
+{
+  "kind": "offline_diagnostic_candidate_validation",
+  "base_source_commit": "d0a40269d74cc8450c6ab3aa5d0c4b0793a60176",
+  "candidate_is_not_base_commit": true,
+  "cpu_tests_passed": 136,
+  "new_tests_passed": 20,
+  "existing_tests_passed": 116,
+  "native_gpu_verified": false,
+  "training_failure_fixed": false,
+  "gpu_tasks_created": 0,
+  "gpu_tasks_started": 0,
+  "fixed_personal_asset_zip_unchanged": true,
+  "immutable_base_release_unchanged": true,
+  "diagnostic_guard_preserved": true,
+  "thresholds_unchanged": true,
+  "no_fallback_action": true,
+  "new_evidence": "Exact original which_motion function + exact inverse quaternion function, on CPU synthetic states, generates -1 for raw teacher route 0 from each of position/orientation/body-error gates without a reset.",
+  "unresolved": "Task514 output does not contain failure-frame geometry; specific threshold and reset relationship unknown.",
+  "source_sha256": {
+    "original_standing_native": "4382f6e005af947ca60173c7e6fedf9af4d6292680736392e0f34d2ec9f45fe6",
+    "candidate_standing_native": "83c32917b4a60aead9ccb6b3f00196cad4d31795041455ede7c73a6bdeeaf8cb",
+    "original_route_function_module": "e338182452f9eb26e46db4fa445b4a1ec071334f478d5fcb0a54a08ef2563607",
+    "original_route_validity_module": "a6da23f3bd31b04cf9742d7133e1deec54ff2c9239be52018f18f5a162a43cdf",
+    "original_command_step_module": "4acfdb0d14e2877a1503bfb4508c6751db97d064ff270e99bdf74f489fe45d0a"
+  },
+  "regression_log_sha256": "8996f11d08cec8d0501de1742e5c24887a8104b21bc4bcaf24560ba8b562ad62"
+}

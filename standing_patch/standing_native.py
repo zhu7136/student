@@ -99,7 +99,13 @@ class TargetedStandingDistillation(Distillation):
                 a=a.clone();t=t.clone();d=d.clone()
                 valid=routing_validity(t,self.policy.routing_column)
                 teacher_control=groups==1
-                if (teacher_control&~valid).any():raise RuntimeError('Standing teacher lost valid supervision; no fallback action')
+                if (teacher_control&~valid).any():
+                    # Capture evidence before any action, label, reset or update.
+                    # A diagnostic failure must never turn this into a fallback.
+                    try:self._record_standing_supervision_failure(t,command)
+                    except Exception as error:
+                        print(json.dumps({'event':'standing_route_diagnostic_failed','failure_type':type(error).__name__}),flush=True)
+                    raise RuntimeError('Standing teacher lost valid supervision; no fallback action')
                 routes=command.motion.motion_idxs[command.time_steps].long().flatten().clone()
                 if not torch.equal(t[valid,self.policy.routing_column].long(),routes[valid]):raise ValueError('Expert route mismatch')
                 actions=self.policy.act({'actor_obs':a,'depth_obs':d}).clone()
@@ -111,7 +117,15 @@ class TargetedStandingDistillation(Distillation):
                 for i in range(5):
                     self.rollout_counts['seen_by_expert'][i]+=int((routes==i).sum())
                     self.rollout_counts['valid_by_expert'][i]+=int(((routes==i)&valid).sum())
+                before_steps=command.time_steps.detach().clone()
                 nxt,rewards,dones,infos=self.env.step({'actions':applied})
+                # Keep only the previous transition, detached on its device.
+                # Transfer these small tensors to CPU only if the guard fails.
+                self._standing_previous_transition={
+                    'before_time_steps':before_steps,
+                    'after_time_steps':command.time_steps.detach().clone(),
+                    'dones':dones.detach().clone().flatten(),
+                    'motion_end_reset':command.motion_end_reset.detach().clone()}
                 self.storage.add(actor_obs=a,teacher_obs=t,depth_obs=d,actions=applied,
                     teacher_actions=labels,dones=dones.to(self.device).view(-1,1),standing_group=groups[:,None])
                 self.policy.reset(dones)
@@ -120,6 +134,59 @@ class TargetedStandingDistillation(Distillation):
         for i in range(5):
             self.cumulative_valid_by_expert[i]+=self.rollout_counts['valid_by_expert'][i]
         return obs_dict
+    @torch.no_grad()
+    def _record_standing_supervision_failure(self,teacher,command):
+        """Read-only failure-site evidence, not a recovery or threshold change."""
+        import math
+        from wbt_training.config_values.motion_command import which_motion,gravity_vector,_quat_rotate_inverse
+        params=dict(self.env.observation_manager.cfg.groups['teacher_obs'].terms['which_motion'].params)
+        names=list(params['bad_motion_body_pos_body_names'])
+        indices=torch.tensor([list(command.motion_cfg.body_names_to_track).index(n) for n in names],
+                             device=self.device,dtype=torch.long)
+        ref_distance=torch.linalg.vector_norm(command.ref_pos_w-command.robot_ref_pos_w,dim=1)
+        gravity=gravity_vector(self.env)
+        ref_g=_quat_rotate_inverse(command.ref_quat_w,gravity,w_last=True)
+        robot_g=_quat_rotate_inverse(command.robot_ref_quat_w,gravity,w_last=True)
+        gravity_z_error=(ref_g[:,2]-robot_g[:,2]).abs()
+        body_distance=torch.linalg.vector_norm(command.body_pos_relative_w[:,indices]-command.robot_body_pos_w[:,indices],dim=-1)
+        route=teacher[:,self.policy.routing_column].detach().clone()
+        invalid=(command.standing_groups==1)&(route<0)
+        previous=getattr(self,'_standing_previous_transition',{})
+        # JSON null explicitly denotes nonfinite values; keep a separate flag.
+        def serial(value):
+            if isinstance(value,torch.Tensor):return serial(value.detach().cpu().tolist())
+            if isinstance(value,dict):return {k:serial(v) for k,v in value.items()}
+            if isinstance(value,(tuple,list)):return [serial(v) for v in value]
+            if isinstance(value,float) and not math.isfinite(value):return None
+            return value
+        record={
+            'schema':'hud04-standing-invalid-supervision-v1',
+            'diagnostic_only':True,'recovery_attempted':False,'fallback_action_used':False,
+            'completed_additional_updates':self.completed_added,
+            'actual_optimizer_minibatches':self.actual_optimizer_minibatches,
+            'env_ids':invalid.nonzero().flatten(),'standing_groups':command.standing_groups,
+            'observed_teacher_route':route,'recomputed_teacher_route':which_motion(self.env,**params).flatten(),
+            'raw_motion_route':command.motion.motion_idxs[command.time_steps],
+            'time_steps':command.time_steps,'motion_ids':command.motion_ids,
+            'motion_end_reset':command.motion_end_reset,
+            'episode_length':self.env.episode_length_buf,
+            'route_thresholds':params,'route_body_names':names,
+            'ref_position_error_m':ref_distance,'gravity_z_error':gravity_z_error,
+            'tracked_body_position_errors_m':body_distance,
+            'bad_ref_pos':ref_distance>params['bad_ref_pos_threshold'],
+            'bad_ref_ori':gravity_z_error>params['bad_ref_ori_threshold'],
+            'bad_motion_body_pos':(body_distance>params['bad_motion_body_pos_threshold']).any(dim=-1),
+            'geometry_metrics_all_finite':bool(torch.isfinite(ref_distance).all() and torch.isfinite(gravity_z_error).all() and torch.isfinite(body_distance).all()),
+            'previous_transition':previous,
+            'root_state_xyzw':self.env.simulator.robot_root_states[:],
+            'ref_quat_xyzw':command.ref_quat_w,'robot_ref_quat_xyzw':command.robot_ref_quat_w,
+            'skills_evaluated':False}
+        with (Path(self.log_dir)/'standing_invalid_supervision.json').open('x') as stream:
+            json.dump(serial(record),stream,indent=2,allow_nan=False)
+        print(json.dumps({'event':'standing_invalid_supervision_recorded',
+                          'completed_additional_updates':self.completed_added,
+                          'file':'standing_invalid_supervision.json'}),flush=True)
+
     def _training_step(self):
         self.at_stable_boundary=False
         loss_sum=0.;group_sums=[0.,0.,0.];n=0

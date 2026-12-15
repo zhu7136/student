@@ -1,12 +1,13 @@
 {
+  "base_source_commit": "d0a40269d74cc8450c6ab3aa5d0c4b0793a60176",
   "files": {
     ".gitignore": {
       "bytes": 88,
       "sha256": "b2a6d4ceb97f919de634bd8b62c250136516ae8ff5ae281e4d0ae87b70daf84e"
     },
     "README.md": {
-      "bytes": 3701,
-      "sha256": "f3dcc98e09256c6b8474bfd6b8bb19dfe48abf1d82967757e5a4ffe9cc18669c"
+      "bytes": 2995,
+      "sha256": "23b976d760fb09dc70b6b4b2bb432745610875f5269e50d49e9e9cb0c10fceda"
     },
     "delivery/ASSETS_ARCHIVE.json": {
       "bytes": 412,
@@ -16,9 +17,17 @@
       "bytes": 136210,
       "sha256": "d7bb388e4c893008a33dfddd76c33a896414068d85c155ad76a5e2709149ef2d"
     },
+    "delivery/BASE_STANDING_NATIVE.py": {
+      "bytes": 19563,
+      "sha256": "4382f6e005af947ca60173c7e6fedf9af4d6292680736392e0f34d2ec9f45fe6"
+    },
     "delivery/CPU_VALIDATION.json": {
       "bytes": 684,
       "sha256": "d9d51cd65a087da41060e7626797a2e9f3691e7aa3a3d60adcbf214871a11923"
+    },
+    "delivery/ROUTE_DIAGNOSTIC_VALIDATION.json": {
+      "bytes": 1545,
+      "sha256": "e2f721616a307574b2804b0eb82e05c707c38ab334c0a6c7f0ee0fa6647d7bde"
     },
     "flux_bootstrap.py": {
       "bytes": 13169,
@@ -45,8 +54,8 @@
       "sha256": "3777d687dc7d740c81021f983306baceb44d0e4dad1b9c4ac4e7b876fddf99b7"
     },
     "standing_patch/standing_native.py": {
-      "bytes": 19563,
-      "sha256": "4382f6e005af947ca60173c7e6fedf9af4d6292680736392e0f34d2ec9f45fe6"
+      "bytes": 24387,
+      "sha256": "83c32917b4a60aead9ccb6b3f00196cad4d31795041455ede7c73a6bdeeaf8cb"
     },
     "standing_patch/standing_sampling.py": {
       "bytes": 2555,
@@ -68,6 +77,10 @@
       "bytes": 4395,
       "sha256": "b505a6ca3672242bed9fd05d1cfc06b0b643872dd741c7ea5d60fc2b2a53bbca"
     },
+    "test_invalid_supervision.py": {
+      "bytes": 11351,
+      "sha256": "7d33f61a07adf9f5d13c1114071c8e8a2ba2cad760674386bdf28bbc8ca4e02a"
+    },
     "test_personal_assets.py": {
       "bytes": 5911,
       "sha256": "c78f7b1c87a3044b9ba802f8db5be3aada699fb6d89e198932cb39aeff3e8e18"
@@ -77,5 +90,7 @@
       "sha256": "8b68818274e55ade44a666d015ff6dba3d5f19801af2af34054751f4dee2780b"
     }
   },
-  "native_training_verified": false
+  "native_training_verified": false,
+  "release_kind": "standing-route-diagnostics-v1",
+  "training_failure_fixed": false
 }
