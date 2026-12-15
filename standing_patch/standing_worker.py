@@ -109,7 +109,7 @@ def validate_result(output,plan,exit_receipt):
         actual_native_returncode=exit_receipt['returncode'],process_passed=True)
     return result
 
-def execute_approved(request,*,worker_started,publisher):
+def execute_approved(request,*,worker_started,publisher,allow_deferred_readback=False,absolute_deadline=None):
     """Outer bootstrap owns delivery and must keep SAME absolute5400s clock.
 
     Publisher(archive,sha256,remaining_seconds) may only send to the approved
@@ -118,6 +118,10 @@ def execute_approved(request,*,worker_started,publisher):
     validate_request(request,require_approval=True)
     if not callable(publisher):raise ValueError('Verified private result publisher required before running')
     budget=Deadline(worker_started,request['plan']['worker_seconds_max'])
+    if absolute_deadline is not None:
+        if isinstance(absolute_deadline,bool) or not isinstance(absolute_deadline,(float,int)) or not math.isfinite(absolute_deadline) or not time.monotonic()<absolute_deadline<=budget.end:
+            raise ValueError('Absolute deadline may only shorten the worker budget')
+        budget.end=absolute_deadline
     out=Path(request['output']);out.mkdir(parents=True,exist_ok=False)
     budget.start_guard()
     state={'task_id':request['task_id'],'pipeline_passed':False,'native_attempted':False,'skills_evaluated':False,
@@ -159,10 +163,18 @@ def execute_approved(request,*,worker_started,publisher):
         if budget.remaining(30)<=0:raise TimeoutError('No private result transport budget')
         state['stage']='private_publication'
         publication=publisher(archive,sealed['archive_sha256'],budget.remaining(15))
-        if publication.get('readback_verified') is not True or publication.get('archive_sha256')!=sealed['archive_sha256']:
+        if publication.get('archive_sha256')!=sealed['archive_sha256']:
             raise ValueError('Result upload readback not verified')
-        state.update(stage='complete',publication_verified=True,pipeline_passed=state.get('native_validation_passed') is True,
-            archive_sha256=sealed['archive_sha256'],archive_bytes=sealed['archive_bytes'])
+        if publication.get('readback_verified') is True:
+            state.update(stage='complete',publication_verified=True,pipeline_passed=state.get('native_validation_passed') is True)
+        elif allow_deferred_readback is True and publication.get('transport')=='flux_sdk_pt_scan' and publication.get('local_container_verified') is True:
+            # A local readback is NOT remote publication. The external observer
+            # must download this exact container through task.model.list.
+            state.update(stage='awaiting_external_flux_readback',publication_verified=False,
+                pipeline_passed=False,external_readback_pending=True,container=publication['container'],
+                container_sha256=publication['container_sha256'])
+        else:raise ValueError('Result upload readback not verified')
+        state.update(archive_sha256=sealed['archive_sha256'],archive_bytes=sealed['archive_bytes'])
     except Exception as error:
         state.update(delivery_failure_type=type(error).__name__,pipeline_passed=False)
     finally:

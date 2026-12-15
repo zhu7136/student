@@ -1,0 +1,17 @@
+{
+  "scope": "CPU-only launch adapter regression, no Flux task execution",
+  "date_utc": "2026-12-15",
+  "standing_patch_tests_passed": 73,
+  "bootstrap_tests_passed": 11,
+  "total_tests_passed": 84,
+  "native_gpu_execution_verified": false,
+  "remote_input_download_verified": false,
+  "flux_sdk_pt_scan_observed_on_platform_example": true,
+  "new_task_result_readback_verified": false,
+  "total_billing_hard_cap_guaranteed": false,
+  "submission_based_entrypoint_cutoff_seconds": 4800,
+  "external_stop_request_at_seconds": 4920,
+  "approved_total_budget_seconds": 5400,
+  "automatic_gpu_retries": 0,
+  "important": "Local result-container readback is not remote publication; external observer must download and verify exact task container."
+}

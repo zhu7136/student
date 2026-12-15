@@ -9,8 +9,12 @@
       "sha256": "3cc4c588db6397ed44f4a5074dff1adad3adaed426692adb7b9a657db26c2bf6"
     },
     "README.md": {
-      "bytes": 4092,
-      "sha256": "864d29fc42470e25de8145e87d589ccc96c57709ef3e2e3cc81b250a58491442"
+      "bytes": 6050,
+      "sha256": "f004ca35aee8aa8d4f152db6a19e02ec6e9f2ddf8b61ee74ba8fb1342949cf0d"
+    },
+    "delivery/BOOTSTRAP_CPU_VALIDATION.json": {
+      "bytes": 745,
+      "sha256": "d918a6116bf29d713e30a4feca685964368b978b9a38fa16715d692dd1bc22d8"
     },
     "delivery/CPU_INPUT_REASSEMBLY.json": {
       "bytes": 532,
@@ -23,6 +27,10 @@
     "delivery/original-shard-manifest.json": {
       "bytes": 3712,
       "sha256": "5ab4bf8fc9b532e94f762a67c2968c26efa40f3a9f90bb6e9c378a9646101192"
+    },
+    "flux_bootstrap.py": {
+      "bytes": 13169,
+      "sha256": "b6352663ae84993c1726cc07557f9aff49d85eee3cc9f66c9ca38c1f5aaf046e"
     },
     "inputs/formal_final_3686.pt": {
       "bytes": 45006507,
@@ -81,8 +89,8 @@
       "sha256": "9b9f1f61f2aa04508322cdd8db85999a7e3433edd0c615ee84b01426c1089b40"
     },
     "standing_patch/standing_worker.py": {
-      "bytes": 12793,
-      "sha256": "4f39192443863a082bce051cc240038eccabf2712e6f8b697a2cf607cb235326"
+      "bytes": 13856,
+      "sha256": "a0ed12d08cbaf7628d787aa92570b6b0bb318d0e6ab263955fdc8e442587b912"
     },
     "standing_patch/test_standing_patch.py": {
       "bytes": 6649,
@@ -91,6 +99,10 @@
     "standing_patch/test_standing_worker.py": {
       "bytes": 16463,
       "sha256": "16e966e12016ea252ae52aaaaab32f12cbd51d72486eecd5912b59d5a371237a"
+    },
+    "test_flux_bootstrap.py": {
+      "bytes": 4395,
+      "sha256": "b505a6ca3672242bed9fd05d1cfc06b0b643872dd741c7ea5d60fc2b2a53bbca"
     }
   },
   "native_training_verified": false
