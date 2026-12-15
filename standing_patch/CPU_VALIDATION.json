@@ -1,0 +1,71 @@
+{
+  "status": "CPU_PREPARATION_PASSED_NOT_NATIVE_EXECUTION",
+  "cpu_contract_tests_passed": 73,
+  "data_sampling_loss_tests_passed": 25,
+  "config_worker_collector_tests_passed": 48,
+  "original_five_skill_train_clips": 224,
+  "original_train_frames": 136606,
+  "all_original_arrays_prefix_exact": true,
+  "prefix_verified_fields": [
+    "fps",
+    "joint_names",
+    "body_names",
+    "joint_pos",
+    "joint_vel",
+    "body_pos_w",
+    "body_quat_w",
+    "body_lin_vel_w",
+    "body_ang_vel_w",
+    "motion_ends",
+    "motion_idxs"
+  ],
+  "new_distinct_train_standing_anchors": 16,
+  "hold_frames_each": 501,
+  "fps": 50,
+  "new_total_train_frames": 144622,
+  "new_total_train_clips": 240,
+  "validation_sha256_unchanged": "0cabac26654281a461b14ba0c55403cb1b6e40b116c52ba852e453cb350d4f7d",
+  "augmented_train_sha256": "27c61b835955eee562d686d4610969dfff80009b2cbe3c3103dae5eb07816b02",
+  "source_quaternions": "wxyz",
+  "native_imports_or_training_verified": false,
+  "new_student_checkpoint_created": false,
+  "gpu_tasks_created_or_started": false,
+  "code_is_draft": true,
+  "implemented_but_native_unverified": [
+    "config builder",
+    "single native child entry",
+    "bounded local execution and output sealing",
+    "GPU/runtime and 16-anchor teacher qualification checks"
+  ],
+  "not_yet_implemented": [
+    "Flux-specific task bootstrap and source/checkpoint delivery binding",
+    "Flux-specific private result publisher integration",
+    "native GPU execution validation"
+  ],
+  "not_claimed": [
+    "synthetic reference dynamic feasibility",
+    "teacher stability on new anchors",
+    "standing competence",
+    "five-skill retention"
+  ],
+  "first_wrong_quaternion_build": "INVALID; never publish/use standing_continuation_inputs/augmented; superseded by augmented-wxyz-v2",
+  "proposal_requires_user_approval": {
+    "gpu": "1x4090D24GB",
+    "max_task_wall_time_minutes": 90,
+    "max_additional_updates": 1000,
+    "trial_count": 1,
+    "automatic_retries": 0,
+    "source_student_completed_updates": 3686,
+    "weight_resume_only_fresh_Adam": true
+  },
+  "source_files": {
+    "standing_child.py": "a53c68e4fedc03d220e5bd33809d9e6fa1662420e24863db8197564d6f5323e7",
+    "standing_data.py": "3340c52a31a2203610bd231ea2bd0a36ed128b7fcfb4325c994192273808c1e2",
+    "standing_execution.py": "3777d687dc7d740c81021f983306baceb44d0e4dad1b9c4ac4e7b876fddf99b7",
+    "standing_native.py": "158fb6ba9bc2299a37a0f13c7e4087ace7b802d0b4d765d32570b097ab1671fe",
+    "standing_sampling.py": "9b9f1f61f2aa04508322cdd8db85999a7e3433edd0c615ee84b01426c1089b40",
+    "standing_worker.py": "4f39192443863a082bce051cc240038eccabf2712e6f8b697a2cf607cb235326",
+    "test_standing_patch.py": "6e63725a6ebbbac5fe41219d3c0dd601f3d7e92faa1f48bbb6f71b9a8d39a36e",
+    "test_standing_worker.py": "16e966e12016ea252ae52aaaaab32f12cbd51d72486eecd5912b59d5a371237a"
+  }
+}

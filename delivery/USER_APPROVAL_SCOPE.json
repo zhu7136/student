@@ -1,0 +1,29 @@
+{
+  "public_delivery_approved": true,
+  "public_delivery_confirmation_utc": "2026-12-15T06:42:51Z",
+  "target_repository": "zhu7136/student",
+  "scope": [
+    "standing-continuation code",
+    "original training/evaluation data",
+    "original3686student weights",
+    "five original teachers/runtime"
+  ],
+  "never_publish": [
+    "account credentials",
+    "temporary signed URLs",
+    "unrelated files"
+  ],
+  "gpu_budget_approved": true,
+  "gpu_count": 1,
+  "gpu_class": "4090D24GB",
+  "additional_updates_max": 1000,
+  "task_count_max": 1,
+  "automatic_retries": 0,
+  "requested_total_minutes_max": 90,
+  "gpu_task_submitted": false,
+  "remaining_launch_gates": [
+    "Flux-specific native bootstrap and verified result retrieval",
+    "resolve platform pre-entry/post-exit total-time boundary"
+  ],
+  "new_student_weights": false
+}

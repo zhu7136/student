@@ -1,0 +1,66 @@
+{
+  "schema": "hud04-standing-code-preparation-v1",
+  "_wb_agent": {
+    "thread_id": "01a27284-a594-77e1-b382-c796f709013b",
+    "turn_id": "01a2784a-9636-7811-ba08-5c57f6129238"
+  },
+  "execution_approved": false,
+  "files": {
+    "standing_child.py": {
+      "bytes": 2818,
+      "sha256": "a53c68e4fedc03d220e5bd33809d9e6fa1662420e24863db8197564d6f5323e7"
+    },
+    "standing_data.py": {
+      "bytes": 5944,
+      "sha256": "3340c52a31a2203610bd231ea2bd0a36ed128b7fcfb4325c994192273808c1e2"
+    },
+    "standing_execution.py": {
+      "bytes": 10048,
+      "sha256": "3777d687dc7d740c81021f983306baceb44d0e4dad1b9c4ac4e7b876fddf99b7"
+    },
+    "standing_native.py": {
+      "bytes": 19560,
+      "sha256": "158fb6ba9bc2299a37a0f13c7e4087ace7b802d0b4d765d32570b097ab1671fe"
+    },
+    "standing_sampling.py": {
+      "bytes": 2555,
+      "sha256": "9b9f1f61f2aa04508322cdd8db85999a7e3433edd0c615ee84b01426c1089b40"
+    },
+    "standing_worker.py": {
+      "bytes": 12793,
+      "sha256": "4f39192443863a082bce051cc240038eccabf2712e6f8b697a2cf607cb235326"
+    },
+    "test_standing_patch.py": {
+      "bytes": 6649,
+      "sha256": "6e63725a6ebbbac5fe41219d3c0dd601f3d7e92faa1f48bbb6f71b9a8d39a36e"
+    },
+    "test_standing_worker.py": {
+      "bytes": 16463,
+      "sha256": "16e966e12016ea252ae52aaaaab32f12cbd51d72486eecd5912b59d5a371237a"
+    },
+    "README_zh.md": {
+      "bytes": 5057,
+      "sha256": "438b5fea90ca0e600d3afaccd236ca7268a7b6b3d492911dc259e6f6f98cfd94"
+    },
+    "CPU_TESTS.txt": {
+      "bytes": 2301,
+      "sha256": "99aef4a37a8fba01db0e5cf49d2c13f77aa3abc406c95e6a97990de65edacdf6"
+    },
+    "CPU_WORKER_TESTS.txt": {
+      "bytes": 4845,
+      "sha256": "b67bf0a115ddcba90d25f9e202a7136f7260b92ae69023c4c95a4dc046a419b5"
+    },
+    "CPU_VALIDATION.json": {
+      "bytes": 2863,
+      "sha256": "a6b62c0a35a85905e9afc36ff5ed3a657b2d292bb3e7b94fc072ae7c855a5544"
+    },
+    "PROPOSED_PLAN.json": {
+      "bytes": 1440,
+      "sha256": "8d5f35a9eaf07d692dd94b1a5bd6469cbb3d5f05bef63106e06203805ad7ce08"
+    },
+    "standing-data.json": {
+      "bytes": 8440,
+      "sha256": "d6e2c93840946503d00e88fbbbccba2bc5d5169d7c508f19ebd99463946ed668"
+    }
+  }
+}

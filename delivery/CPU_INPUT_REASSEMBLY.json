@@ -1,0 +1,15 @@
+{
+  "prepared": true,
+  "training_started": false,
+  "optimizer_updates": 0,
+  "source_student_completed_updates": 3686,
+  "teacher_count": 5,
+  "added_train_anchors": 16,
+  "augmented_train_sha256": "27c61b835955eee562d686d4610969dfff80009b2cbe3c3103dae5eb07816b02",
+  "dependencies_installed": false,
+  "native_execution_verified": false,
+  "original_commit": "f081930601da63212522b4165489ddb24a29cf96",
+  "source_mode": "local_exact_original_shards",
+  "original_shards_verified": 18,
+  "remote_worker_download_verified": false
+}

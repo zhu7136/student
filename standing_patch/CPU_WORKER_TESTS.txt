@@ -1,0 +1,53 @@
+test_archive_cannot_be_inside_output (__main__.CollectorTests.test_archive_cannot_be_inside_output) ... ok
+test_result_size_cap (__main__.CollectorTests.test_result_size_cap) ... ok
+test_sealed_archive_roundtrip (__main__.CollectorTests.test_sealed_archive_roundtrip) ... ok
+test_sealed_outputs_not_overwritten (__main__.CollectorTests.test_sealed_outputs_not_overwritten) ... ok
+test_symlink_output_rejected (__main__.CollectorTests.test_symlink_output_rejected) ... ok
+test_unexpected_file_rejected (__main__.CollectorTests.test_unexpected_file_rejected) ... ok
+test_20_envs_1000_updates (__main__.ConfigTests.test_20_envs_1000_updates) ... ok
+test_actual_continuation_checkpoint_set (__main__.ConfigTests.test_actual_continuation_checkpoint_set) ... ok
+test_all_command_hooks_changed (__main__.ConfigTests.test_all_command_hooks_changed) ... ok
+test_data_points_to_augmented_training_only (__main__.ConfigTests.test_data_points_to_augmented_training_only) ... ok
+test_native_periodic_saves_disabled_no_teacher_warmup (__main__.ConfigTests.test_native_periodic_saves_disabled_no_teacher_warmup) ... ok
+test_new_native_algorithm_target (__main__.ConfigTests.test_new_native_algorithm_target) ... ok
+test_no_group_id_or_privileged_student_inputs (__main__.ConfigTests.test_no_group_id_or_privileged_student_inputs) ... ok
+test_original_noise_and_control_unchanged (__main__.ConfigTests.test_original_noise_and_control_unchanged) ... ok
+test_original_student_interface (__main__.ConfigTests.test_original_student_interface) ... ok
+test_teacher_count_and_parent_only_transport (__main__.ConfigTests.test_teacher_count_and_parent_only_transport) ... ok
+test_template_not_mutated (__main__.ConfigTests.test_template_not_mutated) ... ok
+test_approval_required (__main__.ContractTests.test_approval_required) ... ok
+test_bool_is_not_integer_budget (__main__.ContractTests.test_bool_is_not_integer_budget) ... ok
+test_cannot_execute_unapproved (__main__.ContractTests.test_cannot_execute_unapproved) ... ok
+test_cannot_execute_without_publisher (__main__.ContractTests.test_cannot_execute_without_publisher) ... ok
+test_escape_path_rejected (__main__.ContractTests.test_escape_path_rejected) ... ok
+test_exact_approval (__main__.ContractTests.test_exact_approval) ... ok
+test_mismatched_approval_rejected (__main__.ContractTests.test_mismatched_approval_rejected) ... ok
+test_missing_provenance_rejected (__main__.ContractTests.test_missing_provenance_rejected) ... ok
+test_no_task_identity_rejected (__main__.ContractTests.test_no_task_identity_rejected) ... ok
+test_output_inside_inputs_rejected (__main__.ContractTests.test_output_inside_inputs_rejected) ... ok
+test_proposal_not_approved (__main__.ContractTests.test_proposal_not_approved) ... ok
+test_unexpected_request_data_rejected (__main__.ContractTests.test_unexpected_request_data_rejected) ... ok
+test_update_budget_change_rejected (__main__.ContractTests.test_update_budget_change_rejected) ... ok
+test_walltime_extension_rejected (__main__.ContractTests.test_walltime_extension_rejected) ... ok
+test_child_timeout_is_failure (__main__.DeadlineTests.test_child_timeout_is_failure) ... ok
+test_expired_original_clock_rejected (__main__.DeadlineTests.test_expired_original_clock_rejected) ... ok
+test_future_clock_rejected (__main__.DeadlineTests.test_future_clock_rejected) ... ok
+test_no_stage_retry (__main__.DeadlineTests.test_no_stage_retry) ... ok
+test_old_clock_consumes_budget (__main__.DeadlineTests.test_old_clock_consumes_budget) ... ok
+test_saved_artifacts_do_not_mask_segfault (__main__.DeadlineTests.test_saved_artifacts_do_not_mask_segfault) ... ok
+test_modified_source_files_parse (__main__.NativeInterfaceRegression.test_modified_source_files_parse) ... ok
+test_real_trainer_noarg_learn_is_accepted (__main__.NativeInterfaceRegression.test_real_trainer_noarg_learn_is_accepted) ... ok
+test_checkpoint_escape_rejected (__main__.ResultTests.test_checkpoint_escape_rejected) ... ok
+test_close_failure_rejected (__main__.ResultTests.test_close_failure_rejected) ... ok
+test_missing_anchor_rejected (__main__.ResultTests.test_missing_anchor_rejected) ... ok
+test_missing_update_log_rejected (__main__.ResultTests.test_missing_update_log_rejected) ... ok
+test_nonfinite_teacher_metric_rejected (__main__.ResultTests.test_nonfinite_teacher_metric_rejected) ... ok
+test_parent_result_fixture_passes (__main__.ResultTests.test_parent_result_fixture_passes) ... ok
+test_partial_minibatches_rejected (__main__.ResultTests.test_partial_minibatches_rejected) ... ok
+test_teacher_boolean_does_not_override_bad_drift (__main__.ResultTests.test_teacher_boolean_does_not_override_bad_drift) ... ok
+test_unmeasured_expert_rejected (__main__.ResultTests.test_unmeasured_expert_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.312s
+
+OK

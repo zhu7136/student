@@ -1,0 +1,30 @@
+test_cross_split_identity_rejected (__main__.DataTests.test_cross_split_identity_rejected) ... ok
+test_fallen_pose_rejected (__main__.DataTests.test_fallen_pose_rejected) ... ok
+test_fast_motion_rejected (__main__.DataTests.test_fast_motion_rejected) ... ok
+test_frozen_reference_ends_and_zero_velocities (__main__.DataTests.test_frozen_reference_ends_and_zero_velocities) ... ok
+test_one_anchor_per_motion (__main__.DataTests.test_one_anchor_per_motion) ... ok
+test_original_arrays_unchanged (__main__.DataTests.test_original_arrays_unchanged) ... ok
+test_route_mismatch_rejected (__main__.DataTests.test_route_mismatch_rejected) ... ok
+test_short_window_rejected (__main__.DataTests.test_short_window_rejected) ... ok
+test_source_wxyz_yaw_is_upright (__main__.DataTests.test_source_wxyz_yaw_is_upright) ... ok
+test_spinning_motion_rejected (__main__.DataTests.test_spinning_motion_rejected) ... ok
+test_too_short_hold_rejected (__main__.DataTests.test_too_short_hold_rejected) ... ok
+test_training_only_anchor (__main__.DataTests.test_training_only_anchor) ... ok
+test_explicit_group_weights (__main__.LossTests.test_explicit_group_weights) ... ok
+test_group_id_rejected (__main__.LossTests.test_group_id_rejected) ... ok
+test_invalid_teacher_label_not_used (__main__.LossTests.test_invalid_teacher_label_not_used) ... ok
+test_missing_valid_group_fails (__main__.LossTests.test_missing_valid_group_fails) ... ok
+test_native_file_parses (__main__.LossTests.test_native_file_parses) ... ok
+test_nonfinite_loss_fails (__main__.LossTests.test_nonfinite_loss_fails) ... ok
+test_all_five_experts_in_normal_full_cycle (__main__.SamplingTests.test_all_five_experts_in_normal_full_cycle) ... ok
+test_bad_env_count (__main__.SamplingTests.test_bad_env_count) ... ok
+test_duplicate_reset_id_rejected (__main__.SamplingTests.test_duplicate_reset_id_rejected) ... ok
+test_empty_reset (__main__.SamplingTests.test_empty_reset) ... ok
+test_group_counts (__main__.SamplingTests.test_group_counts) ... ok
+test_normal_and_standing_indices_separated (__main__.SamplingTests.test_normal_and_standing_indices_separated) ... ok
+test_partial_resets_keep_roles (__main__.SamplingTests.test_partial_resets_keep_roles) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.023s
+
+OK

@@ -1,0 +1,3 @@
+*.pt -text
+*.npz -text
+*.bin -text

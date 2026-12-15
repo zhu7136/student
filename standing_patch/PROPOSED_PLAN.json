@@ -1,0 +1,43 @@
+{
+  "schema": "hud04-standing-continuation-v1",
+  "entity": "zhul136-university-of-science-and-technology-of-china",
+  "project": "HuD04_WBT",
+  "execution_approved": false,
+  "_wb_agent": {
+    "thread_id": "01a27284-a594-77e1-b382-c796f709013b",
+    "turn_id": "01a2784a-9636-7811-ba08-5c57f6129238"
+  },
+  "trial_count": 1,
+  "automatic_retries": 0,
+  "gpu_count": 1,
+  "gpu_class": "4090D24GB",
+  "worker_seconds_max": 5400,
+  "num_envs": 20,
+  "additional_updates": 1000,
+  "save_interval": 500,
+  "learning_rate": 0.0003,
+  "seed": 44,
+  "source_updates": 3686,
+  "source_checkpoint_sha256": "e4e92fd80abacc3023339dd379d48e3f7eee64eb63ff84928cf0c6e5a795d3af",
+  "resume_mode": "weights_only_fresh_Adam",
+  "native_periodic_saves": false,
+  "original_train_sha256": "6926d2e80b7e676b696a310591962246148ec1bf88297cf3ee95734746b3def9",
+  "eval_sha256": "0cabac26654281a461b14ba0c55403cb1b6e40b116c52ba852e453cb350d4f7d",
+  "split_sha256": "8e0f3ef89479ddf39e66b4697389ea5d42305a501f9116d52f909652e3161f8e",
+  "augmented_train_sha256": "27c61b835955eee562d686d4610969dfff80009b2cbe3c3103dae5eb07816b02",
+  "standing_loss_weights": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "teacher_preflight": {
+    "steps": 250,
+    "control_hz": 50,
+    "all_anchors_required": 16,
+    "max_xy_displacement_m": 0.2,
+    "max_terminal_mean_xy_speed_m_s": 0.1,
+    "min_root_height_m": 0.8,
+    "max_root_tilt_degrees": 20.0
+  },
+  "skills_evaluated": false
+}
